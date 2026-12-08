@@ -9,7 +9,7 @@ repository = "https://github.com/jeffersongoncalves/jq-rust"
 readme = "README.md"
 keywords = ["jq", "json", "cli", "windows", "yaml"]
 categories = ["command-line-utilities", "parser-implementations"]
-exclude = ["/art", "/.github"]
+exclude = ["/banners", "/bucket", "/.github"]
 
 [[bin]]
 name = "jq"
