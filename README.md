@@ -1,3 +1,5 @@
+![jq-rust](banners/jq-rust.png)
+
 # jq-rust
 
 A `jq` that just works on Windows: one native `jq.exe`, no PHP, WSL or Git Bash `PATH` tricks. Same flags and exit codes as jq, the jq language implemented by the [jaq](https://github.com/01mf02/jaq) engine, plus YAML, TOML, XML and CSV input and output.
