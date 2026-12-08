@@ -1,32 +1,32 @@
 {
-    "version": "0.0.0",
-    "description": "A jq that just works on Windows: one native jq.exe with jq's flags and exit codes.",
-    "homepage": "https://github.com/jeffersongoncalves/jq-rust",
-    "license": "MIT",
-    "notes": "Installs as `jq`. Uninstall Scoop's `jq` package first if you have it.",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.0.0/jq-rust-0.0.0-x86_64-pc-windows-msvc.zip",
-            "hash": ""
-        },
-        "arm64": {
-            "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.0.0/jq-rust-0.0.0-aarch64-pc-windows-msvc.zip",
-            "hash": ""
-        }
+  "version": "0.1.1",
+  "description": "A jq that just works on Windows: one native jq.exe with jq's flags and exit codes.",
+  "homepage": "https://github.com/jeffersongoncalves/jq-rust",
+  "license": "MIT",
+  "notes": "Installs as `jq`. Uninstall Scoop's `jq` package first if you have it.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.1/jq-rust-0.1.1-x86_64-pc-windows-msvc.zip",
+      "hash": "e5e59a2f40473311827a4d042b4d88c51cca638b6f71bae5f61199b08f5df8e0"
     },
-    "bin": "jq.exe",
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/$version/jq-rust-$version-x86_64-pc-windows-msvc.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/$version/jq-rust-$version-aarch64-pc-windows-msvc.zip"
-            }
-        },
-        "hash": {
-            "url": "$url.sha256"
-        }
+    "arm64": {
+      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.1/jq-rust-0.1.1-aarch64-pc-windows-msvc.zip",
+      "hash": "4004ad6801d7eb24ad74876f63bb806f9a82961d591cf155735cd0d6a83ff6be"
     }
+  },
+  "bin": "jq.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/$version/jq-rust-$version-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/$version/jq-rust-$version-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
 }
