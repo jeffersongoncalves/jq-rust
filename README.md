@@ -32,6 +32,7 @@ cargo install jq-rust
 ## Windows niceties
 
 - **Quotes**: CMD has no single quotes, so copy-pasted `jq '.a'` usually breaks. jq-rust drops a pair of single quotes around the filter (and around `--argjson` values), so the Unix examples work as written. With double quotes, write inner quotes as `\"`; for anything long, put the program in a file and use `-f`.
+- **Windows PowerShell 5.1** drops double quotes and splits on spaces inside arguments it passes to any program, so `jq -n '"a b"'` arrives broken (the official jq has the same problem). Use PowerShell 7.3+, where this is fixed, or `-f program.jq`. Piping data in works fine; set `$OutputEncoding = [Text.UTF8Encoding]::new()` first if it has non-ASCII text.
 - **Encodings**: files that start with a UTF-8 BOM, or are UTF-16 (what PowerShell 5's `>` writes), are read correctly. CRLF line endings are fine everywhere.
 - **Colours** work in the Windows console; `-M` or `NO_COLOR=1` turns them off.
 
