@@ -1,0 +1,43 @@
+Usage: jq [OPTIONS] FILTER [FILES...]
+       jq [OPTIONS] --args FILTER [STRINGS...]
+       jq [OPTIONS] --jsonargs FILTER [JSON_VALUES...]
+
+jq is a command-line JSON processor. Without FILES it reads stdin.
+Example: echo {"a":[1,2]} | jq ".a[]"
+
+Windows: in CMD quote the filter with double quotes and write inner quotes
+as \". '.foo' with single quotes also works. Long filters: use -f file.jq.
+
+Input:
+  -n, --null-input          use null as the single input
+  -R, --raw-input           each line is a string (with -s: the whole input)
+  -s, --slurp               read all inputs into one array
+      --from FORMAT         input format: json, yaml, toml, xml, csv, tsv, cbor, raw
+Output:
+  -r, --raw-output          strings without quotes
+  -j, --join-output         like -r, without newlines
+      --raw-output0         like -r, NUL after each output
+  -a, --ascii-output        escape non-ASCII as \uXXXX
+  -c, --compact-output      one line per value
+  -S, --sort-keys           sort object keys
+  -C, --color-output        force colours
+  -M, --monochrome-output   no colours (also NO_COLOR=1)
+      --tab                 indent with tabs
+      --indent N            indent with N spaces (0-7)
+      --seq                 prefix each output with an RS character
+      --to FORMAT           output format: json, yaml, toml, xml, csv, tsv, cbor, raw
+Program:
+  -f, --from-file           FILTER is a file to read the program from
+      --arg NAME VALUE      $NAME is the string VALUE
+      --argjson NAME JSON   $NAME is the parsed JSON
+      --slurpfile NAME FILE $NAME is the array of JSON values in FILE
+      --rawfile NAME FILE   $NAME is the contents of FILE as a string
+      --args                remaining arguments are strings in $ARGS.positional
+      --jsonargs            remaining arguments are JSON in $ARGS.positional
+Other:
+  -e, --exit-status         exit 1 if the last output is false/null, 4 if none
+  -h, --help                show this help
+  -V, --version             show the version
+
+Exit codes: 0 ok, 1/4 see -e, 2 usage or input error, 3 compile error,
+5 runtime error. halt_error sets its own.

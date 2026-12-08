@@ -1,0 +1,27 @@
+[package]
+name = "jq-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A jq that just works on Windows: single native jq.exe, jq-compatible flags and exit codes, built on the jaq engine."
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/jq-rust"
+readme = "README.md"
+keywords = ["jq", "json", "cli", "windows", "yaml"]
+categories = ["command-line-utilities", "parser-implementations"]
+exclude = ["/art", "/.github"]
+
+[[bin]]
+name = "jq"
+path = "src/main.rs"
+
+[dependencies]
+jaq-all = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
