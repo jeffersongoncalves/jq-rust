@@ -1,6 +1,6 @@
 [package]
 name = "jq-rust"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "A jq that just works on Windows: single native jq.exe, jq-compatible flags and exit codes, built on the jaq engine."

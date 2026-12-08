@@ -57,7 +57,7 @@ jobs:
             tar -czf "dist/$name.tar.gz" -C "$dir" jq -C "$GITHUB_WORKSPACE" README.md LICENSE.md
             archive="dist/$name.tar.gz"
           fi
-          (cd dist && shasum -a 256 "$(basename "$archive")" | cut -d' ' -f1 > "$(basename "$archive").sha256")
+          (cd dist && { sha256sum "$(basename "$archive")" 2>/dev/null || shasum -a 256 "$(basename "$archive")"; } | cut -d' ' -f1 > "$(basename "$archive").sha256")
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

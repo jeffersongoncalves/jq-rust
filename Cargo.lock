@@ -268,7 +268,7 @@ dependencies = [
 
 [[package]]
 name = "jq-rust"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jaq-all",
  "windows-sys",
