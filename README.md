@@ -26,7 +26,7 @@ scoop install jq-rust
 **Cargo**
 
 ```console
-cargo install jq-rust
+cargo install jeffersongoncalves-jq-rust
 ```
 
 ## Windows niceties
