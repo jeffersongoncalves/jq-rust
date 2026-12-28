@@ -1,17 +1,17 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A jq that just works on Windows: one native jq.exe with jq's flags and exit codes.",
   "homepage": "https://github.com/jeffersongoncalves/jq-rust",
   "license": "MIT",
   "notes": "Installs as `jq`. Uninstall Scoop's `jq` package first if you have it.",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.1/jq-rust-0.1.1-x86_64-pc-windows-msvc.zip",
-      "hash": "e5e59a2f40473311827a4d042b4d88c51cca638b6f71bae5f61199b08f5df8e0"
+      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.2/jq-rust-0.1.2-x86_64-pc-windows-msvc.zip",
+      "hash": "b4f64fcacbd508f1adc35ec6ac4d5192789c9fd0ce3eca4f85485319d223699f"
     },
     "arm64": {
-      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.1/jq-rust-0.1.1-aarch64-pc-windows-msvc.zip",
-      "hash": "4004ad6801d7eb24ad74876f63bb806f9a82961d591cf155735cd0d6a83ff6be"
+      "url": "https://github.com/jeffersongoncalves/jq-rust/releases/download/0.1.2/jq-rust-0.1.2-aarch64-pc-windows-msvc.zip",
+      "hash": "794f64b976ee9c77293be14ab02bbc8344eb714c16809bb47aeee07e13a38537"
     }
   },
   "bin": "jq.exe",
