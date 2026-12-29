@@ -275,7 +275,20 @@ fn emit(out: &mut dyn Write, cli: &Cli, writer: &Writer, v: &Val) -> io::Result<
         return write::write(out, writer, v);
     }
     let mut buf = Vec::new();
-    write::write(&mut buf, writer, v)?;
+    if matches!(writer.format, Format::Raw | Format::Raw0)
+        && matches!(v, Val::TStr(_) | Val::BStr(_))
+    {
+        let mut pp = writer.pp.clone();
+        pp.styles = Styles::default();
+        jaq_all::json::write::write(&mut buf, &pp, 0, v)?;
+        if matches!(writer.format, Format::Raw0) {
+            buf.push(0);
+        } else if !writer.join {
+            buf.push(b'\n');
+        }
+    } else {
+        write::write(&mut buf, writer, v)?;
+    }
     out.write_all(ascii(&String::from_utf8_lossy(&buf)).as_bytes())
 }
 
