@@ -217,6 +217,40 @@ fn output_options() {
 }
 
 #[test]
+fn ascii_with_raw_output() {
+    let input = r#"["café", "line\n2", "plain", "a\u0000b", 3]"#;
+    let expected = r#""caf\u00e9"
+"line\n2"
+"plain"
+"a\u0000b"
+3
+"#;
+    for flag in ["-ra", "-ar"] {
+        let result = jq(&[flag, ".[]"], input);
+        assert_eq!(result.code, 0);
+        assert_eq!(result.out, expected);
+    }
+    let joined = jq(&["-ja", ".[]"], input);
+    assert_eq!(joined.code, 0);
+    assert_eq!(joined.out, expected.replace('\n', ""));
+    let nul = jq(&["-a", "--raw-output0", ".[]"], input);
+    assert_eq!(nul.code, 0);
+    assert_eq!(nul.out, expected.replace('\n', "\0"));
+
+    let string = r#""café""#;
+    let escaped = r#""caf\u00e9""#;
+    for (flags, separator) in [
+        (vec!["-raC", "."], "\n"),
+        (vec!["-jaC", "."], ""),
+        (vec!["--raw-output0", "-aC", "."], "\0"),
+    ] {
+        let result = jq(&flags, string);
+        assert_eq!(result.code, 0);
+        assert_eq!(result.out, format!("{escaped}{separator}"));
+    }
+}
+
+#[test]
 fn arguments() {
     assert_eq!(lines(&["-n", "--arg", "x", "v", "$x"], ""), [r#""v""#]);
     assert_eq!(
